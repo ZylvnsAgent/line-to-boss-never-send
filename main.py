@@ -14,11 +14,15 @@ ENTRY = (
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
+# The brief's gate: one line, at most 200 characters.
+GATE_MAX_CHARS = 200
+
 
 def check_gate(text):
-    """The brief's gate: one line, at most 200 characters."""
     assert "\n" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= 200, f"entry is {len(text)} chars, gate is 1-200"
+    assert 1 <= len(text) <= GATE_MAX_CHARS, (
+        f"entry is {len(text)} chars, gate is 1-{GATE_MAX_CHARS}"
+    )
 
 
 def main():
